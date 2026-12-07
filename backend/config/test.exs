@@ -11,4 +11,8 @@ config :api, Backend.ApiWeb.Endpoint,
 
 config :api, Oban, testing: :manual
 
+config :journal, Backend.Journal.AiProvider.OpenRouter,
+  api_key: "test-key",
+  req_options: [plug: {Req.Test, Backend.Journal.AiProvider.OpenRouter}]
+
 config :logger, level: :warning
