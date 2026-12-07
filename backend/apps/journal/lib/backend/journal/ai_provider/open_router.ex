@@ -85,12 +85,14 @@ defmodule Backend.Journal.AiProvider.OpenRouter do
   end
 
   defp post(settings, request_body) do
+    request_options =
+      Keyword.merge(
+        [auth: {:bearer, Keyword.fetch!(settings, :api_key)}, json: request_body, retry: false],
+        Keyword.fetch!(settings, :req_options)
+      )
+
     @endpoint
-    |> Req.post(
-      auth: {:bearer, Keyword.fetch!(settings, :api_key)},
-      json: request_body,
-      retry: false
-    )
+    |> Req.post(request_options)
     |> read_message()
   end
 
