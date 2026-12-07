@@ -91,8 +91,8 @@ export function Logbook({ journeyId }: { journeyId: string }) {
       </Link>
       <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "baseline" }}>
         <Typography variant="h1">Wayword</Typography>
-        <Link to="/usual-suspects" style={{ color: palette.ink }}>
-          Usual suspects
+        <Link to="/stats" style={{ color: palette.ink }}>
+          Stats
         </Link>
       </Stack>
       {!loading && !journey && <Typography>No journey has this address.</Typography>}

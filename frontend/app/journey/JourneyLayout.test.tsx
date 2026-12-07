@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Map as MapLibreMap } from "maplibre-gl";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { vi } from "vitest";
-import { UsualSuspectsScreen } from "~/journal/UsualSuspectsScreen";
+import { StatsScreen } from "~/journal/StatsScreen";
 import { CATEGORY_TRENDS, JOURNEY, LANGUAGES } from "~/journal/operations";
 import { JourneyLayout } from "~/journey/JourneyLayout";
 import { JourneyScreen } from "~/journey/JourneyScreen";
@@ -68,6 +68,8 @@ const mocks = [
           __typename: "CategoryTrends",
           olderEntryCount: 0,
           recentEntryCount: 0,
+          olderCorrectionsPerEntry: null,
+          recentCorrectionsPerEntry: null,
           categories: [],
         },
       },
@@ -82,7 +84,7 @@ function renderJourney() {
         <Routes>
           <Route element={<JourneyLayout />}>
             <Route path="journeys/1" element={<JourneyScreen journeyId="1" />} />
-            <Route path="usual-suspects" element={<UsualSuspectsScreen />} />
+            <Route path="stats" element={<StatsScreen />} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -122,14 +124,14 @@ describe("JourneyLayout", () => {
     ]);
   });
 
-  it("keeps the same map when the usual suspects link opens its screen", async () => {
+  it("keeps the same map when the Stats link opens its screen", async () => {
     renderJourney();
     const journeyMap = screen.getByRole("region", { name: "Journey map" });
     await screen.findByLabelText("Your entry");
 
-    fireEvent.click(screen.getByRole("link", { name: "Usual suspects" }));
+    fireEvent.click(screen.getByRole("link", { name: "Stats" }));
 
-    expect(await screen.findByRole("heading", { name: "Usual suspects" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Stats" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Journey map" })).toBe(journeyMap);
     expect(MapLibreMap).toHaveBeenCalledTimes(1);
     expect(shownMarkerLabels()).not.toContain("You are here: Troyes");

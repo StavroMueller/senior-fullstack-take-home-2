@@ -45,8 +45,8 @@ export function JourneyList() {
     <Stack spacing={4}>
       <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "baseline" }}>
         <Typography variant="h1">Wayword</Typography>
-        <Link to="/usual-suspects" style={{ color: palette.ink }}>
-          Usual suspects
+        <Link to="/stats" style={{ color: palette.ink }}>
+          Stats
         </Link>
       </Stack>
       <StartJourneyButtons />

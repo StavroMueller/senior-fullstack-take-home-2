@@ -42,6 +42,8 @@ const recap = {
     __typename: "CategoryTrends",
     olderEntryCount: 1,
     recentEntryCount: 1,
+    olderCorrectionsPerEntry: 2,
+    recentCorrectionsPerEntry: 1,
     categories: [
       { __typename: "CategoryTrend", category: "GENDER", count: 2, trend: "STEADY" },
       {

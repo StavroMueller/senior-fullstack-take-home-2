@@ -8,6 +8,8 @@ defmodule Backend.ApiWeb.CategoryTrendsTest do
     categoryTrends {
       olderEntryCount
       recentEntryCount
+      olderCorrectionsPerEntry
+      recentCorrectionsPerEntry
       categories { category count trend }
     }
   }
@@ -44,6 +46,8 @@ defmodule Backend.ApiWeb.CategoryTrendsTest do
     assert category_trends == %{
              "olderEntryCount" => 2,
              "recentEntryCount" => 2,
+             "olderCorrectionsPerEntry" => 1.5,
+             "recentCorrectionsPerEntry" => 1.0,
              "categories" => [
                %{"category" => "VERB_TENSE", "count" => 2, "trend" => "STEADY"},
                %{"category" => "GENDER", "count" => 1, "trend" => "MORE_LATELY"},

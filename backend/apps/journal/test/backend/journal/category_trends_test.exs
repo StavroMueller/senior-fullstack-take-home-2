@@ -10,6 +10,8 @@ defmodule Backend.Journal.CategoryTrendsTest do
     assert CategoryTrends.from_entries([]) == %{
              older_entry_count: 0,
              recent_entry_count: 0,
+             older_corrections_per_entry: nil,
+             recent_corrections_per_entry: nil,
              categories: []
            }
   end
@@ -19,6 +21,8 @@ defmodule Backend.Journal.CategoryTrendsTest do
 
     assert trends.older_entry_count == 0
     assert trends.recent_entry_count == 1
+    assert trends.older_corrections_per_entry == nil
+    assert trends.recent_corrections_per_entry == 2.0
     assert trends.categories == [%{category: :gender, count: 2, trend: nil}]
   end
 
@@ -54,6 +58,14 @@ defmodule Backend.Journal.CategoryTrendsTest do
     trends = CategoryTrends.from_entries([[:preposition], [], [:preposition], []])
 
     assert row_for(trends, :preposition).trend == :steady
+  end
+
+  test "each half gives its corrections per entry, counting entries with no corrections" do
+    trends =
+      CategoryTrends.from_entries([[:article, :gender, :spelling], [:article], [], [:gender]])
+
+    assert trends.older_corrections_per_entry == 2.0
+    assert trends.recent_corrections_per_entry == 0.5
   end
 
   test "categories come most frequent first, then by name" do

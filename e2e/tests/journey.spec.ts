@@ -9,7 +9,7 @@ test("the journey list shows the map of France beside the journeys", async ({
   await expect(journeyMap.locator("canvas")).toBeVisible();
 });
 
-test("a person writes an entry, sees its corrections, opens it again from history and finds its category among the usual suspects", async ({
+test("a person writes an entry, sees its corrections, opens it again from history and finds its category on Stats", async ({
   page,
 }) => {
   await page.goto("/");
@@ -71,19 +71,19 @@ test("a person writes an entry, sees its corrections, opens it again from histor
     canvas.dataset.drawnBeforeNavigation = "true";
   });
 
-  await page.getByRole("link", { name: /Usual suspects/ }).click();
-  await expect(page).toHaveURL(/\/usual-suspects$/);
+  await page.getByRole("link", { name: "Stats" }).click();
+  await expect(page).toHaveURL(/\/stats$/);
   await expect(mapCanvas).toHaveAttribute(
     "data-drawn-before-navigation",
     "true",
   );
   await expect(
-    page.getByRole("heading", { name: "Usual suspects" }),
+    page.getByRole("heading", { name: "Stats" }),
   ).toBeVisible();
   await expect(
     page.getByRole("listitem").filter({ hasText: "Verb tense" }),
   ).toContainText(/\d+ times?/);
   await expect(
-    page.getByRole("complementary", { name: "Your teacher" }),
-  ).toContainText("keeps tripping you up.");
+    page.getByText(/^Your older \d+ entries average \d+\.\d corrections each/),
+  ).toBeVisible();
 });

@@ -62,7 +62,7 @@ defmodule Backend.ApiWeb.ExampleJourneysTest do
     end
   end
 
-  test "dates the entries before now, so the usual suspects show a trend" do
+  test "dates the entries before now, so Stats shows a trend" do
     %{"data" => %{"categoryTrends" => trends}} =
       graphql(
         "query { categoryTrends { olderEntryCount recentEntryCount categories { trend } } }"

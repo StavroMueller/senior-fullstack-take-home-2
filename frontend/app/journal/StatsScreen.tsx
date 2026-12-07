@@ -4,11 +4,11 @@ import Typography from "@mui/material/Typography";
 import { useEffect } from "react";
 import { Link } from "react-router";
 import { CATEGORY_TRENDS, type CategoryTrends } from "~/journal/operations";
-import { UsualSuspects } from "~/journal/UsualSuspects";
+import { MistakeCategoryTrends } from "~/journal/MistakeCategoryTrends";
 import { useShowOnJourneyMap } from "~/journey/JourneyLayout";
 import { palette } from "~/palette";
 
-export function UsualSuspectsScreen() {
+export function StatsScreen() {
   const { data: trendsData } = useQuery<{ categoryTrends: CategoryTrends }>(CATEGORY_TRENDS, {
     fetchPolicy: "cache-and-network",
   });
@@ -23,8 +23,8 @@ export function UsualSuspectsScreen() {
       <Link to="/" style={{ color: palette.ink }}>
         Back to your journeys
       </Link>
-      <Typography variant="h1">Usual suspects</Typography>
-      {trendsData && <UsualSuspects categoryTrends={trendsData.categoryTrends} />}
+      <Typography variant="h1">Stats</Typography>
+      {trendsData && <MistakeCategoryTrends categoryTrends={trendsData.categoryTrends} />}
     </Stack>
   );
 }
