@@ -2,7 +2,7 @@
 
 Stage 1 and Stage 2 are merged into `main`. A person starts a journey,
 follows its route across France, writes entries at each route position, sees corrections marked
-inside each entry, and reopens past entries from "Your entries". "Usual suspects" lists the
+inside each entry, and reopens past entries from "Your entries". "Stats" lists the
 mistake categories with a trend for each.
 
 ## Run the checks on main
@@ -24,18 +24,21 @@ The forward search and the drop of a correction it cannot find are ruled in `PRO
 
 Each ruling Julien keeps goes into `PRODUCT.md` with its date.
 
-## Julien approves the "Usual suspects" copy
+## Julien approves the "Stats" copy
 
 The trend labels "fewer lately", "more lately", "steady" and "gone lately" are ruled in
-`PRODUCT.md`. The rest of the copy in `frontend/app/journal/UsualSuspects.tsx` has no approval:
+`PRODUCT.md`. The rest of the copy in `frontend/app/journal/MistakeCategoryTrends.tsx` has no
+approval:
 
 - the teacher reaction "{Category} keeps tripping you up."
-- the empty state "No corrections yet. Write an entry and the usual suspects show up here."
+- the empty state "No corrections yet. Write an entry and its mistake categories show up here."
 - the note "Trends show up once two entries are analyzed."
-- the note "Comparing your older {n} entries with your recent {m} entries."
+- the summary "Your older {n} entries average {x} corrections each, and your recent {m} entries
+  average {y}."
+- the summary labels "Gone lately:", "Fewer lately:" and "More lately:"
 
 ## Town coordinates
 
-Not verified: the coordinates of the 70 towns in `backend/apps/journal/priv/routes/fr.json` were
+Not verified: the coordinates of the 70 towns in `backend/apps/journal/priv/towns/fr.json` were
 written by hand. On the map, the markers for Limoges, Poitiers, Avignon, Aix-en-Provence, Nantes
 and Bourges sit on those towns, and the other 64 are unchecked.

@@ -47,6 +47,8 @@ export type CategoryTrend = {
 export type CategoryTrends = {
   olderEntryCount: number;
   recentEntryCount: number;
+  olderCorrectionsPerEntry: number | null;
+  recentCorrectionsPerEntry: number | null;
   categories: CategoryTrend[];
 };
 
@@ -209,6 +211,8 @@ export const CATEGORY_TRENDS = gql`
     categoryTrends {
       olderEntryCount
       recentEntryCount
+      olderCorrectionsPerEntry
+      recentCorrectionsPerEntry
       categories {
         category
         count
@@ -265,6 +269,8 @@ export const JOURNEY_RECAP = gql`
       categoryTrends {
         olderEntryCount
         recentEntryCount
+        olderCorrectionsPerEntry
+        recentCorrectionsPerEntry
         categories {
           category
           count

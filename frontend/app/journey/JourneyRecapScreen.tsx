@@ -8,7 +8,7 @@ import { categoryLabels } from "~/journal/categoryLabels";
 import { CorrectionChange } from "~/journal/CorrectionList";
 import { correctionsLabel, entriesLabel } from "~/journal/countLabels";
 import { JOURNEY_RECAP, type JourneyRecap, lastTown } from "~/journal/operations";
-import { UsualSuspects } from "~/journal/UsualSuspects";
+import { MistakeCategoryTrends } from "~/journal/MistakeCategoryTrends";
 import { useShowOnJourneyMap } from "~/journey/JourneyLayout";
 import { JourneyStatus } from "~/journey/JourneyStatus";
 import { palette } from "~/palette";
@@ -45,7 +45,7 @@ export function JourneyRecapScreen({ journeyId }: { journeyId: string }) {
           {correctionsLabel(corrections.length)}.
         </Typography>
       </Stack>
-      <UsualSuspects categoryTrends={journey.categoryTrends} />
+      <MistakeCategoryTrends categoryTrends={journey.categoryTrends} />
       {corrections.length > 0 && (
         <Stack spacing={2}>
           <Typography variant="h2">Every correction</Typography>

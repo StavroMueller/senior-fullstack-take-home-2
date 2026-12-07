@@ -161,7 +161,8 @@ Each word has one meaning in code and on screen. Ruled by Julien, 2026-11-23.
 | route position | One point of interest or one encounter on the route: where the person is, and where an entry is written. `route_position` in code | a map coordinate, a URL route |
 | teacher | The character who travels with the person, sets the scene at each route position and reacts to an entry; replaces "persona" and "buddy" | the AI provider, a real person |
 | example journey | One of the journeys `seeds.exs` loads from `example_journeys.json`, recorded once from the real model | a test fixture, a route seed |
-| journey recap | The page at the end of a journey that counts its mistake categories and lists every correction: `JourneyRecap` in code | the journey list, Usual suspects |
+| journey recap | The page at the end of a journey that counts its mistake categories and lists every correction: `JourneyRecap` in code | the journey list, Stats |
+| improvement summary | The top of Stats and of the journey recap: corrections per entry in the older and recent halves, then the categories gone lately, fewer lately and more lately | the teacher reaction, the category rows |
 | teacher reaction | The line the teacher says about one analyzed entry, written by the AI or hand-written: `TeacherReaction` in code, `teacherReaction` in GraphQL | a writing prompt, a correction |
 
 "Feedback" and "mistake" on its own are banned in code because each could mean two of the above.
@@ -171,8 +172,9 @@ encounter.
 "Place" is banned in code names for the same reason, and because it sits beside "scene": say route
 position, or name the map marker it draws.
 Ruled by Julien, 2026-11-23.
-The Stage 2 screen is called "Usual suspects" on screen: the mistake categories that keep
-coming back. Ruled by Julien, 2026-11-23.
+The Stage 2 screen is called "Stats" on screen and `StatsScreen` in code, at `/stats`. The
+component it shares with the journey recap is `MistakeCategoryTrends`. Ruled by Julien,
+2026-12-07, replacing the name "Usual suspects".
 
 ## Code style
 

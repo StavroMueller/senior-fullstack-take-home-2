@@ -1,5 +1,5 @@
 defmodule Backend.Journal.Queries.ListLanguages do
-  @moduledoc "Lists each language and level a journey can start in: every pair whose route and level strings files all exist."
+  @moduledoc "Lists each language and level a journey can start in: every pair whose town pool and level strings files all exist."
 
   alias Backend.Journal.Route
 
@@ -27,7 +27,7 @@ defmodule Backend.Journal.Queries.ListLanguages do
   end
 
   defp every_file_exists?({code, level}) do
-    File.exists?(strings_path("routes", "#{code}.json")) and
+    File.exists?(strings_path("towns", "#{code}.json")) and
       Enum.all?(@level_strings_folders, &File.exists?(strings_path(&1, "#{code}-#{level}.json")))
   end
 

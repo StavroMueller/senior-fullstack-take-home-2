@@ -97,7 +97,7 @@ Seeing each error in place, with a one-sentence reason, shows which rule broke a
 rest of your sentence as you wrote it.
 
 Categories turn single corrections into patterns. The recap of a finished journey counts its
-categories, and "Usual suspects" compares your older entries with your recent ones. The two
+categories, and "Stats" compares your older entries with your recent ones. The two
 screens show which kinds of error come back and which have dropped off.
 
 ## How the interface supports writing and review
@@ -125,9 +125,11 @@ screens show which kinds of error come back and which have dropped off.
 - **Journey recap.** The card of a finished journey opens its recap page, and so does "Keep going"
   at the last town. The recap counts that journey's mistake categories with their trends, then
   lists every correction under its category.
-- **Usual suspects.** Each mistake category with its count, most frequent first. A label says
-  whether the category shows up fewer times lately, more times lately, about the same, or not at
-  all lately.
+- **Stats.** An improvement summary comes first: corrections per entry in your older entries and
+  in your recent ones, then the categories that are gone lately, fewer lately and more lately.
+  Below it, each mistake category with its count, most frequent first, and a label saying whether
+  the category shows up fewer times lately, more times lately, about the same, or not at all
+  lately.
 
 ## What was left out
 
@@ -195,7 +197,7 @@ value. The mistake data for Stage 2 is the `corrections.category` column, counte
 5. When the provider fails, Oban retries up to three attempts. After the last one, the status
    becomes `analysis_failed` and the entry text stays saved.
 
-The "Usual suspects" trends come from one query at read time. Analyzed entries split into an
+The "Stats" trends come from one query at read time. Analyzed entries split into an
 older half and a recent half, and each category compares corrections per entry across the halves.
 
 ## Tradeoffs and limitations

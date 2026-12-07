@@ -6,6 +6,6 @@ export default [
     route("journeys/:journeyId", "routes/journey.tsx"),
     route("journeys/:journeyId/recap", "routes/journey-recap.tsx"),
     route("entries/:entryId", "routes/entry.tsx"),
-    route("usual-suspects", "routes/usual-suspects.tsx"),
+    route("stats", "routes/stats.tsx"),
   ]),
 ] satisfies RouteConfig;

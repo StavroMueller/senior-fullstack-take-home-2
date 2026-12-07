@@ -15,10 +15,17 @@ defmodule Backend.Graphql.Types.JournalTypes do
   @desc "How often a mistake category shows up in the recent half of the analyzed entries, against the older half."
   enum :category_trend_direction, values: CategoryTrends.trends()
 
-  @desc "Each mistake category counted over the analyzed entries, most frequent first."
+  @desc "Each mistake category counted over the analyzed entries, most frequent first, with corrections per entry in each half."
   object :category_trends do
     field :older_entry_count, non_null(:integer)
     field :recent_entry_count, non_null(:integer)
+
+    @desc "Corrections per analyzed entry in the older half; null until two entries are analyzed."
+    field :older_corrections_per_entry, :float
+
+    @desc "Corrections per analyzed entry in the recent half; null until an entry is analyzed."
+    field :recent_corrections_per_entry, :float
+
     field :categories, non_null(list_of(non_null(:category_trend)))
   end
 

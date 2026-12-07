@@ -224,12 +224,12 @@ Ruled by Julien, 2026-11-23. Source: `backend/apps/journal/`, `backend/config/ru
 Each journey stores a `language` (an ISO code such as `fr`) and a `level` (a CEFR level such as
 `A1`), and each entry carries both into the AI prompt. Hand-written strings live in data files
 under `backend/apps/journal/priv/`, and only French A1 exists. Towns depend on the language alone,
-so `routes/fr.json` covers every French level. Teacher reactions, encounter scenes, town scenes and
+so `towns/fr.json` covers every French level. Teacher reactions, encounter scenes, town scenes and
 journey intros depend on the level too, so they live in `teacher_reactions/fr-A1.json`,
 `encounters/fr-A1.json`, `point_of_interest_scenes/fr-A1.json` and `journey_intros/fr-A1.json`. The AI
 prompts take the language and level as arguments and name no language or country.
 
-Adding Spanish A1 means adding those five files and a `country` in `routes/es.json`, and
+Adding Spanish A1 means adding those five files and a `country` in `towns/es.json`, and
 changes no code. The `languages` query lists every language and level whose files all exist, the
 screen shows one "Start a journey in {country}" button for each, and `startJourney` refuses any
 other. Declined: a locale framework or
@@ -291,9 +291,9 @@ two code points still matches.
 Ruled by Julien, 2026-11-23. Source: `backend/apps/database/priv/repo/migrations/`,
 `backend/apps/journal/`.
 
-### Usual suspects compares the older half of the entries with the recent half
+### Stats compares the older half of the entries with the recent half
 
-The "Usual suspects" screen lists each mistake category with its count, most frequent first. A
+The "Stats" screen lists each mistake category with its count, most frequent first. A
 category reads "fewer lately", "more lately", "steady" or "gone lately" by comparing corrections
 per entry in the older half of the analyzed entries with the recent half. With an odd count, the
 recent half holds the extra entry.
@@ -304,6 +304,19 @@ trend before ten entries. Comparing per entry keeps two halves of different size
 
 Ruled by Julien, 2026-11-23. Source: `backend/apps/journal/lib/backend/journal/category_trends.ex`.
 
+### Stats opens on an improvement summary
+
+Above the category rows, Stats gives the corrections per entry of the older half and of the
+recent half, then names the categories that are gone lately, fewer lately and more lately.
+Steady categories are left out of the summary.
+
+The teacher's headline names the most frequent
+category that is neither gone lately nor fewer lately, and the teacher says nothing when every
+category is dropping off. The journey recap shows the same summary for its own journey.
+
+Requested by Julien, 2026-12-07. Source: `frontend/app/journal/MistakeCategoryTrends.tsx`,
+`backend/apps/journal/lib/backend/journal/category_trends.ex`.
+
 ### The opening page lists every journey
 
 `/` lists every journey, the one started most recently first, under a "Start a journey in
@@ -311,7 +324,7 @@ Ruled by Julien, 2026-11-23. Source: `backend/apps/journal/lib/backend/journal/c
 last town, then gives the country, the start date, where the person is and the entry count.
 
 Starting a journey opens `/journeys/<id>`. That page holds the writing prompt and "Your entries"
-for that journey only. Usual suspects still counts every entry across every journey.
+for that journey only. Stats still counts every entry across every journey.
 
 Requested by Julien, 2026-11-24. Source: `frontend/app/journey/JourneyList.tsx`,
 `backend/apps/journal/lib/backend/journal/queries/list_journeys.ex`.
@@ -322,7 +335,7 @@ The backend container runs `seeds.exs` on every boot, after the migrations. The 
 the journal tables and loads three example journeys from
 `backend/apps/database/priv/repo/example_journeys.json`: one finished, one partway along its
 route and one just started. Loading them makes no AI call. Each timestamp in the file is counted
-back from the moment of loading, so the entries stay recent and Usual suspects shows trends.
+back from the moment of loading, so the entries stay recent and Stats shows trends.
 
 Loading at every boot deletes whatever the person wrote since the last start. Julien chose that
 over loading only into an empty journal, so every start shows the same three journeys. Ruled by
@@ -349,7 +362,7 @@ Each journey card on `/` is marked "Finished" or "In progress". A finished card 
 journey recap at `/journeys/<id>/recap`, and "Keep going" at the last town opens the recap too.
 
 The recap counts the mistake categories of that journey's analyzed entries with the same
-older-half and recent-half trends as Usual suspects. Below the counts, every correction of the
+older-half and recent-half trends as Stats. Below the counts, every correction of the
 journey is listed under its category, original then fix. A recap of a journey still in progress
 opens from its address and reads "In progress".
 

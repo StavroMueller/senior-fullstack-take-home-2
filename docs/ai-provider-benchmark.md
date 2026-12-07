@@ -64,7 +64,7 @@ OpenRouter with `json_schema` in strict mode, `category` as an enum of the eight
 - Haiku returned no correction for "Ma frère".
 - Mistral turned "Je aime" into "J' aime" by replacing only "Je" with "J'".
 - DeepSeek put "Je aime" under `article` and "Je suis faim" under `verb_tense`. Stage 2 counts
-  categories, so a wrong category is a wrong count on "Usual suspects".
+  categories, so a wrong category is a wrong count on "Stats".
 - No model flagged the entry that has no errors.
 - `correction_category` had no value for noun number, so "trois chambre" landed in `spelling`,
   `adjective_agreement` or `verb_agreement` depending on the model.

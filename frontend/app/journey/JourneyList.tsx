@@ -1,4 +1,5 @@
 import { useQuery } from "@apollo/client";
+import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -45,9 +46,9 @@ export function JourneyList() {
     <Stack spacing={4}>
       <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "baseline" }}>
         <Typography variant="h1">Wayword</Typography>
-        <Link to="/usual-suspects" style={{ color: palette.ink }}>
-          Usual suspects
-        </Link>
+        <Button component={Link} to="/stats">
+          Stats
+        </Button>
       </Stack>
       <StartJourneyButtons />
       {!loading && journeys.length === 0 && (

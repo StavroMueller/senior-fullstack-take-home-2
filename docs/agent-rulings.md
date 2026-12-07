@@ -204,9 +204,9 @@ def for_entry(%Entry{id: entry_id}, %Journey{} = journey, corrections) do
 
 ### Return only the fields a screen shows
 
-The agent's `categoryTrends` query returned an `analyzedEntryCount` that the "Usual suspects"
-screen never displayed. Julien's rule says to select the fields the screen renders and nothing
-extra, so the field left the GraphQL type, the query and the tests.
+The agent's `categoryTrends` query returned an `analyzedEntryCount` that the "Stats" screen,
+then called "Usual suspects", never displayed. Julien's rule says to select the fields the
+screen renders and nothing extra, so the field left the GraphQL type, the query and the tests.
 
 Commit `8050515`.
 
