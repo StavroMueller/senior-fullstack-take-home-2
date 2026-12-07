@@ -36,6 +36,6 @@ The trend labels "fewer lately", "more lately", "steady" and "gone lately" are r
 
 ## Town coordinates
 
-Not verified: the coordinates of the 70 towns in `backend/apps/journal/priv/routes/fr.json` were
+Not verified: the coordinates of the 70 towns in `backend/apps/journal/priv/towns/fr.json` were
 written by hand. On the map, the markers for Limoges, Poitiers, Avignon, Aix-en-Provence, Nantes
 and Bourges sit on those towns, and the other 64 are unchecked.

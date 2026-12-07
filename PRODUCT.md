@@ -224,12 +224,12 @@ Ruled by Julien, 2026-11-23. Source: `backend/apps/journal/`, `backend/config/ru
 Each journey stores a `language` (an ISO code such as `fr`) and a `level` (a CEFR level such as
 `A1`), and each entry carries both into the AI prompt. Hand-written strings live in data files
 under `backend/apps/journal/priv/`, and only French A1 exists. Towns depend on the language alone,
-so `routes/fr.json` covers every French level. Teacher reactions, encounter scenes, town scenes and
+so `towns/fr.json` covers every French level. Teacher reactions, encounter scenes, town scenes and
 journey intros depend on the level too, so they live in `teacher_reactions/fr-A1.json`,
 `encounters/fr-A1.json`, `point_of_interest_scenes/fr-A1.json` and `journey_intros/fr-A1.json`. The AI
 prompts take the language and level as arguments and name no language or country.
 
-Adding Spanish A1 means adding those five files and a `country` in `routes/es.json`, and
+Adding Spanish A1 means adding those five files and a `country` in `towns/es.json`, and
 changes no code. The `languages` query lists every language and level whose files all exist, the
 screen shows one "Start a journey in {country}" button for each, and `startJourney` refuses any
 other. Declined: a locale framework or
