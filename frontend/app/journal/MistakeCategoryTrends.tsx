@@ -21,7 +21,7 @@ const trendColors: Record<CategoryTrendDirection, string> = {
   GONE_LATELY: palette.fix,
 };
 
-const summaryRows: { trend: CategoryTrendDirection; label: string }[] = [
+const improvementSummaryTrends: { trend: CategoryTrendDirection; label: string }[] = [
   { trend: "GONE_LATELY", label: "Gone lately" },
   { trend: "FEWER_LATELY", label: "Fewer lately" },
   { trend: "MORE_LATELY", label: "More lately" },
@@ -33,21 +33,26 @@ function timesLabel(count: number) {
   return count === 1 ? "1 time" : `${count} times`;
 }
 
-function correctionsPerEntryNote(categoryTrends: CategoryTrends) {
+function averagesLabel(entryCount: number) {
+  return entryCount === 1 ? "averages" : "average";
+}
+
+function comparisonNote(categoryTrends: CategoryTrends) {
   const { olderCorrectionsPerEntry, recentCorrectionsPerEntry } = categoryTrends;
   if (olderCorrectionsPerEntry === null || recentCorrectionsPerEntry === null) {
     return "Trends show up once two entries are analyzed.";
   }
-  return `Your older ${entriesLabel(categoryTrends.olderEntryCount)} average ${olderCorrectionsPerEntry.toFixed(1)} corrections each, and your recent ${entriesLabel(categoryTrends.recentEntryCount)} average ${recentCorrectionsPerEntry.toFixed(1)}.`;
+  const { olderEntryCount, recentEntryCount } = categoryTrends;
+  return `Your older ${entriesLabel(olderEntryCount)} ${averagesLabel(olderEntryCount)} ${olderCorrectionsPerEntry.toFixed(1)} corrections each, and your recent ${entriesLabel(recentEntryCount)} ${averagesLabel(recentEntryCount)} ${recentCorrectionsPerEntry.toFixed(1)}.`;
 }
 
-function categoriesWithTrend(categoryTrends: CategoryTrends, trend: CategoryTrendDirection) {
+function categoryLabelsWithTrend(categoryTrends: CategoryTrends, trend: CategoryTrendDirection) {
   return categoryTrends.categories
     .filter((categoryTrend) => categoryTrend.trend === trend)
     .map((categoryTrend) => categoryLabels[categoryTrend.category]);
 }
 
-function mostFrequentStillShowingUp(categoryTrends: CategoryTrends) {
+function mostFrequentNotDroppingOff(categoryTrends: CategoryTrends) {
   return categoryTrends.categories.find(
     (categoryTrend) => !categoryTrend.trend || !improvingTrends.includes(categoryTrend.trend),
   );
@@ -62,24 +67,24 @@ export function MistakeCategoryTrends({ categoryTrends }: { categoryTrends: Cate
     );
   }
 
-  const stillShowingUp = mostFrequentStillShowingUp(categoryTrends);
+  const notDroppingOff = mostFrequentNotDroppingOff(categoryTrends);
 
   return (
     <Stack spacing={3}>
-      {stillShowingUp && (
+      {notDroppingOff && (
         <TeacherReaction
-          reaction={`${categoryLabels[stillShowingUp.category]} keeps tripping you up.`}
+          reaction={`${categoryLabels[notDroppingOff.category]} keeps tripping you up.`}
         />
       )}
       <Stack spacing={1}>
-        <Typography>{correctionsPerEntryNote(categoryTrends)}</Typography>
-        {summaryRows.map(({ trend, label }) => {
-          const categoryNames = categoriesWithTrend(categoryTrends, trend);
+        <Typography>{comparisonNote(categoryTrends)}</Typography>
+        {improvementSummaryTrends.map(({ trend, label }) => {
+          const labelsWithTrend = categoryLabelsWithTrend(categoryTrends, trend);
           return (
-            categoryNames.length > 0 && (
+            labelsWithTrend.length > 0 && (
               <Typography key={trend}>
                 <span style={{ color: trendColors[trend] }}>{label}:</span>{" "}
-                {categoryNames.join(", ")}
+                {labelsWithTrend.join(", ")}
               </Typography>
             )
           );

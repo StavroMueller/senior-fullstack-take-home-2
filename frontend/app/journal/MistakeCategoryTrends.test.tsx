@@ -63,6 +63,26 @@ describe("MistakeCategoryTrends", () => {
     expect(screen.getByText("More lately:").parentElement).toHaveTextContent("More lately: Gender");
   });
 
+  it("uses the singular verb for a half of one entry", () => {
+    render(
+      <MistakeCategoryTrends
+        categoryTrends={{
+          olderEntryCount: 1,
+          recentEntryCount: 2,
+          olderCorrectionsPerEntry: 2,
+          recentCorrectionsPerEntry: 0.5,
+          categories: [{ category: "ARTICLE", count: 3, trend: "FEWER_LATELY" }],
+        }}
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        "Your older 1 entry averages 2.0 corrections each, and your recent 2 entries average 0.5.",
+      ),
+    ).toBeInTheDocument();
+  });
+
   it("names the most frequent category that is not dropping off as the one tripping you up", () => {
     render(
       <MistakeCategoryTrends

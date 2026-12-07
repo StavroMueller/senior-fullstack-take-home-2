@@ -84,6 +84,6 @@ test("a person writes an entry, sees its corrections, opens it again from histor
     page.getByRole("listitem").filter({ hasText: "Verb tense" }),
   ).toContainText(/\d+ times?/);
   await expect(
-    page.getByText(/^Your older \d+ entries average \d+\.\d corrections each/),
+    page.getByText(/^Your older \d+ entr(y|ies) averages? \d+\.\d corrections each/),
   ).toBeVisible();
 });
